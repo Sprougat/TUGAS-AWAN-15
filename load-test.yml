@@ -1,0 +1,33 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    # Phase 1: Warm up - 10 users per second for 30 seconds
+    - duration: 30
+      arrivalRate: 10
+      name: "Warm up"
+    
+    # Phase 2: Ramp up - increase to 50 users per second
+    - duration: 60
+      arrivalRate: 10
+      rampTo: 50
+      name: "Ramp up load"
+    
+    # Phase 3: Sustained load - 50 users per second for 60 seconds
+    - duration: 60
+      arrivalRate: 50
+      name: "Sustained high load"
+
+scenarios:
+  - name: "Load test homepage"
+    flow:
+      - get:
+          url: "/"
+          
+  - name: "Simulate user interactions"
+    weight: 3
+    flow:
+      - get:
+          url: "/"
+      - think: 2
+      - get:
+          url: "/"
